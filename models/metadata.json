@@ -1,0 +1,248 @@
+{
+  "chosen": {
+    "nowcast": "HGB (tuned)",
+    "forecast_h1": "RandomForest",
+    "forecast_h2": "Ridge",
+    "forecast_h3": "Ridge"
+  },
+  "test_mae": {
+    "nowcast": 17.037265066402107,
+    "forecast_h1": 17.976919405992756,
+    "forecast_h2": 30.30839941070824,
+    "forecast_h3": 34.57959997966512
+  },
+  "residual_quantiles": {
+    "nowcast": {
+      "q10": -25.527372615670803,
+      "q90": 23.11364166857212
+    },
+    "forecast_h1": {
+      "q10": -28.28029494394492,
+      "q90": 23.70407436822441
+    },
+    "forecast_h2": {
+      "q10": -51.17681959859988,
+      "q90": 38.876772817248394
+    },
+    "forecast_h3": {
+      "q10": -60.6895855117708,
+      "q90": 43.564642086736434
+    }
+  },
+  "feature_columns": {
+    "nowcast": {
+      "numeric": [
+        "PM2.5",
+        "PM10",
+        "NO",
+        "NO2",
+        "NOx",
+        "NH3",
+        "CO",
+        "SO2",
+        "O3",
+        "Benzene",
+        "Toluene",
+        "month_sin",
+        "month_cos",
+        "doy_sin",
+        "doy_cos",
+        "dow",
+        "is_weekend"
+      ],
+      "categorical": [
+        "City"
+      ]
+    },
+    "forecast_h1": {
+      "numeric": [
+        "PM2.5",
+        "PM10",
+        "NO",
+        "NO2",
+        "NOx",
+        "NH3",
+        "CO",
+        "SO2",
+        "O3",
+        "Benzene",
+        "Toluene",
+        "SI_PM2.5",
+        "SI_PM10",
+        "SI_NO2",
+        "SI_SO2",
+        "SI_CO",
+        "SI_O3",
+        "SI_NH3",
+        "AQI_t",
+        "AQI_proxy",
+        "AQI_lag1",
+        "AQI_lag2",
+        "AQI_lag3",
+        "AQI_lag7",
+        "AQI_roll3",
+        "AQI_roll7",
+        "AQI_std7",
+        "AQI_trend",
+        "AQI_proxy_lag1",
+        "PM2.5_lag1",
+        "PM10_lag1",
+        "NO2_lag1",
+        "CO_lag1",
+        "SO2_lag1",
+        "O3_lag1",
+        "month_sin",
+        "month_cos",
+        "doy_sin",
+        "doy_cos",
+        "dow",
+        "is_weekend"
+      ],
+      "categorical": [
+        "City",
+        "dominant"
+      ]
+    },
+    "forecast_h2": {
+      "numeric": [
+        "PM2.5",
+        "PM10",
+        "NO",
+        "NO2",
+        "NOx",
+        "NH3",
+        "CO",
+        "SO2",
+        "O3",
+        "Benzene",
+        "Toluene",
+        "SI_PM2.5",
+        "SI_PM10",
+        "SI_NO2",
+        "SI_SO2",
+        "SI_CO",
+        "SI_O3",
+        "SI_NH3",
+        "AQI_t",
+        "AQI_proxy",
+        "AQI_lag1",
+        "AQI_lag2",
+        "AQI_lag3",
+        "AQI_lag7",
+        "AQI_roll3",
+        "AQI_roll7",
+        "AQI_std7",
+        "AQI_trend",
+        "AQI_proxy_lag1",
+        "PM2.5_lag1",
+        "PM10_lag1",
+        "NO2_lag1",
+        "CO_lag1",
+        "SO2_lag1",
+        "O3_lag1",
+        "month_sin",
+        "month_cos",
+        "doy_sin",
+        "doy_cos",
+        "dow",
+        "is_weekend"
+      ],
+      "categorical": [
+        "City",
+        "dominant"
+      ]
+    },
+    "forecast_h3": {
+      "numeric": [
+        "PM2.5",
+        "PM10",
+        "NO",
+        "NO2",
+        "NOx",
+        "NH3",
+        "CO",
+        "SO2",
+        "O3",
+        "Benzene",
+        "Toluene",
+        "SI_PM2.5",
+        "SI_PM10",
+        "SI_NO2",
+        "SI_SO2",
+        "SI_CO",
+        "SI_O3",
+        "SI_NH3",
+        "AQI_t",
+        "AQI_proxy",
+        "AQI_lag1",
+        "AQI_lag2",
+        "AQI_lag3",
+        "AQI_lag7",
+        "AQI_roll3",
+        "AQI_roll7",
+        "AQI_std7",
+        "AQI_trend",
+        "AQI_proxy_lag1",
+        "PM2.5_lag1",
+        "PM10_lag1",
+        "NO2_lag1",
+        "CO_lag1",
+        "SO2_lag1",
+        "O3_lag1",
+        "month_sin",
+        "month_cos",
+        "doy_sin",
+        "doy_cos",
+        "dow",
+        "is_weekend"
+      ],
+      "categorical": [
+        "City",
+        "dominant"
+      ]
+    }
+  },
+  "trained_at": "2026-11-25T08:06:43",
+  "train_end": "2018-12-31",
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "cities": [
+    "Ahmedabad",
+    "Aizawl",
+    "Amaravati",
+    "Amritsar",
+    "Bengaluru",
+    "Bhopal",
+    "Brajrajnagar",
+    "Chandigarh",
+    "Chennai",
+    "Coimbatore",
+    "Delhi",
+    "Ernakulam",
+    "Gurugram",
+    "Guwahati",
+    "Hyderabad",
+    "Jaipur",
+    "Jorapokhar",
+    "Kochi",
+    "Kolkata",
+    "Lucknow",
+    "Mumbai",
+    "Patna",
+    "Shillong",
+    "Talcher",
+    "Thiruvananthapuram",
+    "Visakhapatnam"
+  ],
+  "date_min": "2015-01-01",
+  "date_max": "2020-07-01",
+  "fast_mode": false,
+  "versions": {
+    "python": "3.12.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3"
+  }
+}

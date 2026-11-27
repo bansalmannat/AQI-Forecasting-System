@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.DS_Store
+data/.live_cache/
+models/*.joblib

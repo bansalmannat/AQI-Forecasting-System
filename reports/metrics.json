@@ -1,0 +1,691 @@
+{
+  "data_quality": {
+    "raw_rows": 29531,
+    "raw_cities": 26,
+    "duplicate_rows_removed": 0,
+    "negative_values_set_to_missing": 0,
+    "aqi_above_500_capped": 543,
+    "raw_aqi_max": 2049.0,
+    "pct_missing_before_filling": {
+      "AQI": 15.9,
+      "PM2.5": 15.6,
+      "PM10": 37.7,
+      "NO": 12.1,
+      "NO2": 12.1,
+      "NOx": 14.2,
+      "NH3": 35.0,
+      "CO": 7.0,
+      "SO2": 13.1,
+      "O3": 13.6,
+      "Benzene": 19.0,
+      "Toluene": 27.2
+    },
+    "rows_after_calendar_completion": 29531,
+    "pct_missing_after_short_gap_fill": {
+      "AQI": 15.9,
+      "PM2.5": 13.8,
+      "PM10": 35.9,
+      "NO": 10.1,
+      "NO2": 10.1,
+      "NOx": 12.8,
+      "NH3": 33.2,
+      "CO": 4.9,
+      "SO2": 10.7,
+      "O3": 11.2,
+      "Benzene": 16.9,
+      "Toluene": 25.3
+    },
+    "rows_with_known_aqi": 24850,
+    "cities": [
+      "Ahmedabad",
+      "Aizawl",
+      "Amaravati",
+      "Amritsar",
+      "Bengaluru",
+      "Bhopal",
+      "Brajrajnagar",
+      "Chandigarh",
+      "Chennai",
+      "Coimbatore",
+      "Delhi",
+      "Ernakulam",
+      "Gurugram",
+      "Guwahati",
+      "Hyderabad",
+      "Jaipur",
+      "Jorapokhar",
+      "Kochi",
+      "Kolkata",
+      "Lucknow",
+      "Mumbai",
+      "Patna",
+      "Shillong",
+      "Talcher",
+      "Thiruvananthapuram",
+      "Visakhapatnam"
+    ],
+    "date_min": "2015-01-01",
+    "date_max": "2020-07-01"
+  },
+  "leaderboard": [
+    {
+      "task": "nowcast",
+      "model": "CPCB formula (no ML)",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 20.918088653973463,
+      "RMSE": 33.299590534615305,
+      "R2": 0.8853429301832367,
+      "category_accuracy": 0.7214584058475462,
+      "within_one_category": 0.9927775844065437,
+      "macro_f1": 0.6781133467427614,
+      "alert_precision": 0.9109311740890689,
+      "alert_recall": 0.8780487804878049,
+      "alert_f1": 0.8941877794336811,
+      "alert_events": 2050
+    },
+    {
+      "task": "nowcast",
+      "model": "Ridge",
+      "type": "learned",
+      "cv_MAE": 40.59859106632031,
+      "chosen": false,
+      "MAE": 29.143074993158933,
+      "RMSE": 39.61286805007711,
+      "R2": 0.8377459197953901,
+      "category_accuracy": 0.6256526279150714,
+      "within_one_category": 0.9904281239122869,
+      "macro_f1": 0.5715290909519319,
+      "alert_precision": 0.7878151260504201,
+      "alert_recall": 0.9146341463414634,
+      "alert_f1": 0.8465011286681715,
+      "alert_events": 2050
+    },
+    {
+      "task": "nowcast",
+      "model": "RandomForest",
+      "type": "learned",
+      "cv_MAE": 28.18925504733364,
+      "chosen": false,
+      "MAE": 16.825224763164684,
+      "RMSE": 25.73460439453963,
+      "R2": 0.9315208998191769,
+      "category_accuracy": 0.7638357117995127,
+      "within_one_category": 0.9972154542290289,
+      "macro_f1": 0.6959850040203072,
+      "alert_precision": 0.8981660231660231,
+      "alert_recall": 0.9078048780487805,
+      "alert_f1": 0.9029597282872392,
+      "alert_events": 2050
+    },
+    {
+      "task": "nowcast",
+      "model": "HistGradientBoosting",
+      "type": "learned",
+      "cv_MAE": 27.713554674316406,
+      "chosen": false,
+      "MAE": 17.294044335256793,
+      "RMSE": 26.02669732024526,
+      "R2": 0.9299575747918885,
+      "category_accuracy": 0.7539157674904281,
+      "within_one_category": 0.9965193177862861,
+      "macro_f1": 0.6633896183999775,
+      "alert_precision": 0.8863528292914884,
+      "alert_recall": 0.9092682926829269,
+      "alert_f1": 0.8976643390320251,
+      "alert_events": 2050
+    },
+    {
+      "task": "nowcast",
+      "model": "HGB (tuned)",
+      "type": "learned",
+      "cv_MAE": 27.61270335632267,
+      "chosen": true,
+      "MAE": 17.037265066402107,
+      "RMSE": 25.784048535220045,
+      "R2": 0.9312575079377502,
+      "category_accuracy": 0.7598329272537417,
+      "within_one_category": 0.9969544030630003,
+      "macro_f1": 0.6744513176929977,
+      "alert_precision": 0.8916067146282973,
+      "alert_recall": 0.906829268292683,
+      "alert_f1": 0.8991535671100364,
+      "alert_events": 2050
+    },
+    {
+      "task": "forecast_h1",
+      "model": "Persistence",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 22.37834011679349,
+      "RMSE": 38.465636646479744,
+      "R2": 0.8466004115437958,
+      "category_accuracy": 0.7340293753317997,
+      "within_one_category": 0.989293930277827,
+      "macro_f1": 0.6850897665976294,
+      "alert_precision": 0.8173313638601674,
+      "alert_recall": 0.8221892025755324,
+      "alert_f1": 0.819753086419753,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h1",
+      "model": "Climatology",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 63.43403489518271,
+      "RMSE": 83.00106800463253,
+      "R2": 0.28575747151783426,
+      "category_accuracy": 0.41054680587506637,
+      "within_one_category": 0.8864802689789418,
+      "macro_f1": 0.3148187266899929,
+      "alert_precision": 0.5445660672400313,
+      "alert_recall": 0.6899455175829619,
+      "alert_f1": 0.6086956521739131,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h1",
+      "model": "Ridge",
+      "type": "learned",
+      "cv_MAE": 26.848854753235834,
+      "chosen": false,
+      "MAE": 18.81172305800099,
+      "RMSE": 29.943966451842293,
+      "R2": 0.9070398106122112,
+      "category_accuracy": 0.7603963900194656,
+      "within_one_category": 0.9960184038223323,
+      "macro_f1": 0.7190305406098938,
+      "alert_precision": 0.8623853211009175,
+      "alert_recall": 0.8845963348192174,
+      "alert_f1": 0.8733496332518338,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h1",
+      "model": "RandomForest",
+      "type": "learned",
+      "cv_MAE": 26.36111187225669,
+      "chosen": true,
+      "MAE": 17.976919405992756,
+      "RMSE": 29.03299321991889,
+      "R2": 0.9126099535639394,
+      "category_accuracy": 0.7649973456025482,
+      "within_one_category": 0.9958414439922137,
+      "macro_f1": 0.7191736736995665,
+      "alert_precision": 0.8605212355212355,
+      "alert_recall": 0.8831104507181773,
+      "alert_f1": 0.8716695184551454,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h1",
+      "model": "HistGradientBoosting",
+      "type": "learned",
+      "cv_MAE": 27.065949640420488,
+      "chosen": false,
+      "MAE": 18.590384993410595,
+      "RMSE": 29.583878656651603,
+      "R2": 0.9092621322145972,
+      "category_accuracy": 0.7438506459033799,
+      "within_one_category": 0.9958414439922137,
+      "macro_f1": 0.6613224591339023,
+      "alert_precision": 0.8607899807321773,
+      "alert_recall": 0.8850916295195641,
+      "alert_f1": 0.8727716727716728,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h1",
+      "model": "HGB (tuned)",
+      "type": "learned",
+      "cv_MAE": 26.785503960469157,
+      "chosen": false,
+      "MAE": 18.157804898361196,
+      "RMSE": 29.111149644986103,
+      "R2": 0.9121388146204683,
+      "category_accuracy": 0.7686250221199787,
+      "within_one_category": 0.996549283312688,
+      "macro_f1": 0.7280804835030174,
+      "alert_precision": 0.8677325581395349,
+      "alert_recall": 0.8870728083209509,
+      "alert_f1": 0.8772961058045554,
+      "alert_events": 2019
+    },
+    {
+      "task": "forecast_h2",
+      "model": "Persistence",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 31.828265715559517,
+      "RMSE": 53.23890920567974,
+      "R2": 0.7047653032169878,
+      "category_accuracy": 0.645920641997325,
+      "within_one_category": 0.968791796700847,
+      "macro_f1": 0.580157312543015,
+      "alert_precision": 0.7464162135442413,
+      "alert_recall": 0.7546226886556722,
+      "alert_f1": 0.7504970178926442,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h2",
+      "model": "Climatology",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 63.28505331029691,
+      "RMSE": 82.88711330507958,
+      "R2": 0.28437891571903307,
+      "category_accuracy": 0.41203744984395896,
+      "within_one_category": 0.8905929558626839,
+      "macro_f1": 0.3160444243662955,
+      "alert_precision": 0.543914927136668,
+      "alert_recall": 0.6901549225387307,
+      "alert_f1": 0.6083700440528634,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h2",
+      "model": "Ridge",
+      "type": "learned",
+      "cv_MAE": 39.59543309065249,
+      "chosen": true,
+      "MAE": 30.30839941070824,
+      "RMSE": 45.640115592289646,
+      "R2": 0.7830285609527505,
+      "category_accuracy": 0.6360231832367366,
+      "within_one_category": 0.9823450735621935,
+      "macro_f1": 0.5680631702768141,
+      "alert_precision": 0.7630111524163569,
+      "alert_recall": 0.8205897051474262,
+      "alert_f1": 0.7907536720443052,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h2",
+      "model": "RandomForest",
+      "type": "learned",
+      "cv_MAE": 40.027043407894105,
+      "chosen": false,
+      "MAE": 29.43305609903471,
+      "RMSE": 45.31257397981898,
+      "R2": 0.7861316277680612,
+      "category_accuracy": 0.6360231832367366,
+      "within_one_category": 0.9814534106107892,
+      "macro_f1": 0.5342086242818269,
+      "alert_precision": 0.7700432069131061,
+      "alert_recall": 0.8015992003998001,
+      "alert_f1": 0.7855044074436827,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h2",
+      "model": "HistGradientBoosting",
+      "type": "learned",
+      "cv_MAE": 41.790412011295935,
+      "chosen": false,
+      "MAE": 29.21205804814406,
+      "RMSE": 45.0991671364952,
+      "R2": 0.7881413788573122,
+      "category_accuracy": 0.6348640213999108,
+      "within_one_category": 0.9818100757913508,
+      "macro_f1": 0.49765491848355997,
+      "alert_precision": 0.763558515699334,
+      "alert_recall": 0.8020989505247377,
+      "alert_f1": 0.7823543748476725,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h2",
+      "model": "HGB (tuned)",
+      "type": "learned",
+      "cv_MAE": 40.95631856213072,
+      "chosen": false,
+      "MAE": 29.7593158471173,
+      "RMSE": 45.204043793976076,
+      "R2": 0.787154892397895,
+      "category_accuracy": 0.6283548818546589,
+      "within_one_category": 0.9810967454302274,
+      "macro_f1": 0.49225209261948777,
+      "alert_precision": 0.7656400384985563,
+      "alert_recall": 0.7951024487756122,
+      "alert_f1": 0.7800931600882569,
+      "alert_events": 2001
+    },
+    {
+      "task": "forecast_h3",
+      "model": "Persistence",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 36.26244952893674,
+      "RMSE": 58.95105451282504,
+      "R2": 0.63468664642527,
+      "category_accuracy": 0.6035890533871692,
+      "within_one_category": 0.9558546433378197,
+      "macro_f1": 0.5287065439549953,
+      "alert_precision": 0.7094695091720377,
+      "alert_recall": 0.7234580384226491,
+      "alert_f1": 0.71639549436796,
+      "alert_events": 1978
+    },
+    {
+      "task": "forecast_h3",
+      "model": "Climatology",
+      "type": "baseline",
+      "cv_MAE": null,
+      "chosen": false,
+      "MAE": 63.23535268013182,
+      "RMSE": 82.82304361554522,
+      "R2": 0.2789178192045678,
+      "category_accuracy": 0.4111260655002243,
+      "within_one_category": 0.8898160610139075,
+      "macro_f1": 0.31573233379637416,
+      "alert_precision": 0.5434351447838159,
+      "alert_recall": 0.6926188068756319,
+      "alert_f1": 0.6090242276061347,
+      "alert_events": 1978
+    },
+    {
+      "task": "forecast_h3",
+      "model": "Ridge",
+      "type": "learned",
+      "cv_MAE": 43.79802891660054,
+      "chosen": true,
+      "MAE": 34.57959997966512,
+      "RMSE": 50.54805271411266,
+      "R2": 0.7314091270156657,
+      "category_accuracy": 0.591745177209511,
+      "within_one_category": 0.9733512786002692,
+      "macro_f1": 0.5215008768346742,
+      "alert_precision": 0.7329335793357934,
+      "alert_recall": 0.8033367037411526,
+      "alert_f1": 0.7665219488663773,
+      "alert_events": 1978
+    },
+    {
+      "task": "forecast_h3",
+      "model": "RandomForest",
+      "type": "learned",
+      "cv_MAE": 44.57235587243986,
+      "chosen": false,
+      "MAE": 33.90980748226019,
+      "RMSE": 50.606717217444746,
+      "R2": 0.7307853287597657,
+      "category_accuracy": 0.5863615971287572,
+      "within_one_category": 0.9701211305518169,
+      "macro_f1": 0.46822863028031514,
+      "alert_precision": 0.7482926829268293,
+      "alert_recall": 0.775530839231547,
+      "alert_f1": 0.7616683217477656,
+      "alert_events": 1978
+    },
+    {
+      "task": "forecast_h3",
+      "model": "HistGradientBoosting",
+      "type": "learned",
+      "cv_MAE": 45.92704637006062,
+      "chosen": false,
+      "MAE": 34.27140047726013,
+      "RMSE": 51.38091093349946,
+      "R2": 0.7224853013781734,
+      "category_accuracy": 0.5833109017496635,
+      "within_one_category": 0.9703903095558546,
+      "macro_f1": 0.46545857466232626,
+      "alert_precision": 0.736415633937083,
+      "alert_recall": 0.7810920121334681,
+      "alert_f1": 0.7580961727183514,
+      "alert_events": 1978
+    },
+    {
+      "task": "forecast_h3",
+      "model": "HGB (tuned)",
+      "type": "learned",
+      "cv_MAE": 45.13503518675792,
+      "chosen": false,
+      "MAE": 34.20717897453131,
+      "RMSE": 51.00639643310554,
+      "R2": 0.7265161561435332,
+      "category_accuracy": 0.5934499775684163,
+      "within_one_category": 0.9703005832211754,
+      "macro_f1": 0.46626513691909394,
+      "alert_precision": 0.7392138063279002,
+      "alert_recall": 0.7795753286147624,
+      "alert_f1": 0.7588582677165353,
+      "alert_events": 1978
+    }
+  ],
+  "per_city_h1": [
+    {
+      "City": "Bengaluru",
+      "MAE": 7.716909887687123,
+      "n": 547
+    },
+    {
+      "City": "Hyderabad",
+      "MAE": 7.9743953248998976,
+      "n": 547
+    },
+    {
+      "City": "Thiruvananthapuram",
+      "MAE": 8.418103791897034,
+      "n": 529
+    },
+    {
+      "City": "Coimbatore",
+      "MAE": 8.442993087601431,
+      "n": 324
+    },
+    {
+      "City": "Ernakulam",
+      "MAE": 9.061943276130778,
+      "n": 148
+    },
+    {
+      "City": "Aizawl",
+      "MAE": 10.66637852137319,
+      "n": 109
+    },
+    {
+      "City": "Shillong",
+      "MAE": 11.150647717015543,
+      "n": 198
+    },
+    {
+      "City": "Mumbai",
+      "MAE": 11.15491916072857,
+      "n": 547
+    },
+    {
+      "City": "Kochi",
+      "MAE": 12.847611278011463,
+      "n": 155
+    },
+    {
+      "City": "Amaravati",
+      "MAE": 13.432282226241293,
+      "n": 485
+    },
+    {
+      "City": "Jaipur",
+      "MAE": 14.200379329630197,
+      "n": 547
+    },
+    {
+      "City": "Chandigarh",
+      "MAE": 14.248847055195522,
+      "n": 294
+    },
+    {
+      "City": "Visakhapatnam",
+      "MAE": 15.20675674946885,
+      "n": 499
+    },
+    {
+      "City": "Bhopal",
+      "MAE": 15.81333142139529,
+      "n": 276
+    },
+    {
+      "City": "Chennai",
+      "MAE": 15.941003789661032,
+      "n": 547
+    },
+    {
+      "City": "Kolkata",
+      "MAE": 17.76731090944014,
+      "n": 547
+    },
+    {
+      "City": "Brajrajnagar",
+      "MAE": 18.9408030307322,
+      "n": 408
+    },
+    {
+      "City": "Amritsar",
+      "MAE": 20.060466069728175,
+      "n": 529
+    },
+    {
+      "City": "Talcher",
+      "MAE": 20.178440750714557,
+      "n": 430
+    },
+    {
+      "City": "Jorapokhar",
+      "MAE": 21.757571563551267,
+      "n": 452
+    },
+    {
+      "City": "Patna",
+      "MAE": 21.93880728422887,
+      "n": 537
+    },
+    {
+      "City": "Lucknow",
+      "MAE": 23.794697976000165,
+      "n": 547
+    },
+    {
+      "City": "Guwahati",
+      "MAE": 25.590959520588683,
+      "n": 490
+    },
+    {
+      "City": "Delhi",
+      "MAE": 25.653088519476007,
+      "n": 547
+    },
+    {
+      "City": "Gurugram",
+      "MAE": 26.259968136654454,
+      "n": 545
+    },
+    {
+      "City": "Ahmedabad",
+      "MAE": 44.796715538866266,
+      "n": 518
+    }
+  ],
+  "per_year_h1": [
+    {
+      "year": 2020,
+      "MAE": 15.529751112781895,
+      "n": 4334
+    },
+    {
+      "year": 2019,
+      "MAE": 19.499024369077702,
+      "n": 6968
+    }
+  ],
+  "top_features_h1": [
+    {
+      "feature": "AQI_proxy",
+      "importance": 16.50576413870918
+    },
+    {
+      "feature": "AQI_t",
+      "importance": 9.58283899961211
+    },
+    {
+      "feature": "AQI_roll7",
+      "importance": 1.7439564923331379
+    },
+    {
+      "feature": "SI_PM2.5",
+      "importance": 1.5859777833731847
+    },
+    {
+      "feature": "PM2.5",
+      "importance": 1.2727776154263317
+    },
+    {
+      "feature": "AQI_roll3",
+      "importance": 0.9152913586266074
+    },
+    {
+      "feature": "CO",
+      "importance": 0.5868835862470512
+    },
+    {
+      "feature": "SI_CO",
+      "importance": 0.5610983764351225
+    },
+    {
+      "feature": "AQI_proxy_lag1",
+      "importance": 0.47167195896278713
+    },
+    {
+      "feature": "PM2.5_lag1",
+      "importance": 0.42043359052282625
+    },
+    {
+      "feature": "SI_PM10",
+      "importance": 0.3363067106640045
+    },
+    {
+      "feature": "PM10",
+      "importance": 0.3055481856449778
+    },
+    {
+      "feature": "AQI_lag7",
+      "importance": 0.2041156433427389
+    },
+    {
+      "feature": "AQI_lag1",
+      "importance": 0.16474721711966347
+    },
+    {
+      "feature": "CO_lag1",
+      "importance": 0.15197931682442464
+    }
+  ],
+  "classifier_vs_bucketed_h1": {
+    "direct_classifier": {
+      "category_accuracy": 0.7747301362590692,
+      "within_one_category": 0.9947796850115024,
+      "alert_precision": 0.875,
+      "alert_recall": 0.866765725606736
+    },
+    "regress_then_bucket": {
+      "category_accuracy": 0.7649973456025482,
+      "within_one_category": 0.9958414439922137,
+      "alert_precision": 0.8605212355212355,
+      "alert_recall": 0.8831104507181773
+    }
+  },
+  "best_params_h1": {
+    "model__l2_regularization": 1.0,
+    "model__learning_rate": 0.031194713369389154,
+    "model__max_depth": 6,
+    "model__max_iter": 400,
+    "model__max_leaf_nodes": 31,
+    "model__min_samples_leaf": 50
+  }
+}
